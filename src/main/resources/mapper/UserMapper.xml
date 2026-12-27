@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.exchange.mapper.UserMapper">
+
+    <resultMap id="userMap" type="com.exchange.entity.User">
+        <id column="user_id" property="userId"/>
+        <result column="username" property="username"/>
+        <result column="password" property="password"/>
+        <result column="nickname" property="nickname"/>
+        <result column="student_no" property="studentNo"/>
+        <result column="phone" property="phone"/>
+        <result column="avatar" property="avatar"/>
+        <result column="college" property="college"/>
+        <result column="[role]" property="role"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+    </resultMap>
+
+    <insert id="insert" parameterType="com.exchange.entity.User" useGeneratedKeys="true" keyProperty="userId">
+        INSERT INTO [user] (username, password, nickname, student_no, phone, avatar, college, [role], status, create_time)
+        VALUES (#{username}, #{password}, #{nickname}, #{studentNo}, #{phone}, #{avatar}, #{college}, #{role}, #{status}, #{createTime})
+    </insert>
+
+    <select id="findByUsername" resultMap="userMap">
+        SELECT * FROM [user] WHERE username = #{username}
+    </select>
+
+    <update id="updateStatus">
+        UPDATE [user] SET status = #{status} WHERE user_id = #{userId}
+    </update>
+
+    <select id="listAll" resultMap="userMap">
+        SELECT * FROM [user] ORDER BY user_id ASC
+    </select>
+
+</mapper>

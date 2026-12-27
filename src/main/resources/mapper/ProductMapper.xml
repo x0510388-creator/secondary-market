@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.exchange.mapper.ProductMapper">
+
+    <resultMap id="productMap" type="com.exchange.entity.Product">
+        <id column="product_id" property="productId"/>
+        <result column="seller_id" property="sellerId"/>
+        <result column="category_id" property="categoryId"/>
+        <result column="title" property="title"/>
+        <result column="description" property="description"/>
+        <result column="price" property="price"/>
+        <result column="original_price" property="originalPrice"/>
+        <result column="condition_level" property="conditionLevel"/>
+        <result column="cover_image" property="coverImage"/>
+        <result column="location" property="location"/>
+        <result column="status" property="status"/>
+        <result column="view_count" property="viewCount"/>
+        <result column="favorite_count" property="favoriteCount"/>
+        <result column="audit_user_id" property="auditUserId"/>
+        <result column="publish_time" property="publishTime"/>
+        <result column="deleted" property="deleted"/>
+    </resultMap>
+
+    <sql id="baseColumn">
+        product_id, seller_id, category_id, title, description, price, original_price,
+        condition_level, cover_image, location, status, view_count, favorite_count,
+        audit_user_id, publish_time, deleted
+    </sql>
+
+    <insert id="insert" parameterType="com.exchange.entity.Product" useGeneratedKeys="true" keyProperty="productId">
+        INSERT INTO product (seller_id, category_id, title, description, price, original_price,
+            condition_level, cover_image, location, status, view_count, favorite_count,
+            audit_user_id, publish_time, deleted)
+        VALUES (#{sellerId}, #{categoryId}, #{title}, #{description}, #{price}, #{originalPrice},
+            #{conditionLevel}, #{coverImage}, #{location}, #{status}, #{viewCount}, #{favoriteCount},
+            #{auditUserId}, #{publishTime}, #{deleted})
+    </insert>
+
+    <update id="update" parameterType="com.exchange.entity.Product">
+        UPDATE product
+        SET category_id = #{categoryId}, title = #{title}, description = #{description},
+            price = #{price}, original_price = #{originalPrice}, condition_level = #{conditionLevel},
+            cover_image = #{coverImage}, location = #{location}
+        WHERE product_id = #{productId}
+    </update>
+
+    <update id="updateStatus">
+        UPDATE product SET status = #{status} WHERE product_id = #{productId}
+    </update>
+
+    <update id="deleteById">
+        UPDATE product SET deleted = 1 WHERE product_id = #{productId}
+    </update>
+
+    <select id="findById" resultMap="productMap">
+        SELECT * FROM product WHERE product_id = #{productId}
+    </select>
+
+    <select id="listCondition" resultMap="productMap">
+        SELECT <include refid="baseColumn"/> FROM product
+        WHERE deleted = 0
+        <if test="keyword != null and keyword != ''">
+            AND (title LIKE '%' + #{keyword} + '%' OR description LIKE '%' + #{keyword} + '%')
+        </if>
+        <if test="categoryId != null">
+            AND category_id = #{categoryId}
+        </if>
+        <if test="status != null">
+            AND status = #{status}
+        </if>
+        ORDER BY publish_time DESC
+    </select>
+
+    <select id="listHot" resultMap="productMap">
+        SELECT <include refid="baseColumn"/> FROM product
+        WHERE deleted = 0 AND status = 1
+        ORDER BY (view_count + favorite_count) DESC
+    </select>
+
+    <select id="listLatest" resultMap="productMap">
+        SELECT <include refid="baseColumn"/> FROM product
+        WHERE deleted = 0 AND status = 1
+        ORDER BY publish_time DESC
+    </select>
+
+    <select id="listAll" resultMap="productMap">
+        SELECT <include refid="baseColumn"/> FROM product WHERE deleted = 0 ORDER BY publish_time DESC
+    </select>
+
+</mapper>

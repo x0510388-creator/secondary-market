@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.exchange.mapper.FavoriteMapper">
+
+    <insert id="insert" parameterType="com.exchange.entity.Favorite" useGeneratedKeys="true" keyProperty="favoriteId">
+        INSERT INTO favorite (user_id, product_id, create_time)
+        VALUES (#{userId}, #{productId}, #{createTime})
+    </insert>
+
+    <delete id="delete">
+        DELETE FROM favorite WHERE user_id = #{userId} AND product_id = #{productId}
+    </delete>
+
+    <select id="countByProduct" resultType="int">
+        SELECT COUNT(*) FROM favorite WHERE product_id = #{productId}
+    </select>
+
+</mapper>

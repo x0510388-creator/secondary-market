@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.exchange.mapper.MessageMapper">
+
+    <resultMap id="messageMap" type="com.exchange.entity.Message">
+        <id column="message_id" property="messageId"/>
+        <result column="product_id" property="productId"/>
+        <result column="sender_id" property="senderId"/>
+        <result column="receiver_id" property="receiverId"/>
+        <result column="content" property="content"/>
+        <result column="parent_id" property="parentId"/>
+        <result column="is_read" property="isRead"/>
+        <result column="create_time" property="createTime"/>
+    </resultMap>
+
+    <insert id="insert" parameterType="com.exchange.entity.Message" useGeneratedKeys="true" keyProperty="messageId">
+        INSERT INTO message (product_id, sender_id, receiver_id, content, parent_id, is_read, create_time)
+        VALUES (#{productId}, #{senderId}, #{receiverId}, #{content}, #{parentId}, #{isRead}, #{createTime})
+    </insert>
+
+    <select id="listByProduct" resultMap="messageMap">
+        SELECT * FROM message WHERE product_id = #{productId} ORDER BY create_time ASC
+    </select>
+
+</mapper>

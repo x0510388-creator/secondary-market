@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.exchange.mapper.OperationLogMapper">
+
+    <insert id="insert" parameterType="com.exchange.entity.OperationLog" useGeneratedKeys="true" keyProperty="logId">
+        INSERT INTO operation_log (admin_id, module, action, target_id, detail, ip, create_time)
+        VALUES (#{adminId}, #{module}, #{action}, #{targetId}, #{detail}, #{ip}, #{createTime})
+    </insert>
+
+</mapper>

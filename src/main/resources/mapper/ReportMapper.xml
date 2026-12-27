@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.exchange.mapper.ReportMapper">
+
+    <resultMap id="reportMap" type="com.exchange.entity.Report">
+        <id column="report_id" property="reportId"/>
+        <result column="reporter_id" property="reporterId"/>
+        <result column="target_type" property="targetType"/>
+        <result column="target_id" property="targetId"/>
+        <result column="reason_type" property="reasonType"/>
+        <result column="reason" property="reason"/>
+        <result column="status" property="status"/>
+        <result column="handler_id" property="handlerId"/>
+        <result column="handle_time" property="handleTime"/>
+    </resultMap>
+
+    <insert id="insert" parameterType="com.exchange.entity.Report" useGeneratedKeys="true" keyProperty="reportId">
+        INSERT INTO report (reporter_id, target_type, target_id, reason_type, reason, status, handler_id, handle_time)
+        VALUES (#{reporterId}, #{targetType}, #{targetId}, #{reasonType}, #{reason}, #{status}, #{handlerId}, #{handleTime})
+    </insert>
+
+    <select id="listAll" resultMap="reportMap">
+        SELECT * FROM report ORDER BY report_id DESC
+    </select>
+
+</mapper>
